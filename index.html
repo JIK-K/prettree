@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>prettree — tree 출력을 예쁘게</title>
+    <meta name="description" content="tree 명령 출력을 붙여넣으면 프로젝트 구조를 공유하기 좋은 이미지로 만들어 줍니다." />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316181d'/%3E%3Cpath d='M10 8v16M10 14h8M10 22h8' stroke='%23e0b04a' stroke-width='2.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="src/parse.js"></script>
+    <script defer src="src/render.js"></script>
+    <script defer src="src/main.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#16181d" />
+          <path d="M10 8v16M10 14h8M10 22h8" stroke="#e0b04a" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        </svg>
+        <b>prettree</b>
+        <span class="tag">tree 출력을 공유하기 좋은 그림으로</span>
+      </div>
+      <a class="gh" href="https://github.com/JIK-K/prettree" target="_blank" rel="noopener">GitHub</a>
+    </header>
+
+    <main class="layout">
+      <section class="panel side">
+        <div class="head">
+          <h2>입력</h2>
+          <div class="btns">
+            <button type="button" data-action="sample">예시</button>
+            <button type="button" data-action="clear">지우기</button>
+          </div>
+        </div>
+        <textarea id="input" spellcheck="false" autocomplete="off" placeholder="tree -h 결과를 붙여넣으세요"></textarea>
+        <p class="hint">
+          줄 끝에 <code># 설명</code>을 달면 주석으로 보여요. <code>tree</code> 출력 말고 들여쓰기만 한 목록도 돼요.
+        </p>
+
+        <div class="head"><h2>옵션</h2></div>
+        <div class="options">
+          <label class="field">
+            <span>제목</span>
+            <input type="text" data-opt="title" placeholder="자동 (최상위 폴더 이름)" />
+          </label>
+          <div class="field">
+            <span>테마</span>
+            <div class="themes" id="themes"></div>
+          </div>
+          <label class="field">
+            <span>제외 <small>쉼표로 구분, * 사용 가능</small></span>
+            <input type="text" data-opt="exclude" placeholder="node_modules, .git, *.log" />
+          </label>
+          <label class="field">
+            <span>깊이 <output id="depthOut"></output></span>
+            <input type="range" min="0" max="8" step="1" data-opt="maxDepth" />
+          </label>
+          <label class="field">
+            <span>글자 크기 <output id="fsOut"></output></span>
+            <input type="range" min="12" max="18" step="1" data-opt="fontSize" />
+          </label>
+          <div class="toggles">
+            <label><input type="checkbox" data-opt="icons" />아이콘</label>
+            <label><input type="checkbox" data-opt="lines" />연결선</label>
+            <label><input type="checkbox" data-opt="comments" />주석</label>
+            <label><input type="checkbox" data-opt="sizes" />파일 크기</label>
+            <label><input type="checkbox" data-opt="chrome" />창 테두리</label>
+            <label><input type="checkbox" data-opt="frame" />배경</label>
+            <label><input type="checkbox" data-opt="summary" />개수 요약</label>
+            <label><input type="checkbox" data-opt="dirsFirst" />폴더 먼저</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel main">
+        <div class="toolbar">
+          <div class="btns">
+            <button type="button" data-action="expand">모두 펼치기</button>
+            <button type="button" data-action="collapse">모두 접기</button>
+            <span class="stats" id="stats"></span>
+          </div>
+          <div class="btns">
+            <button type="button" data-action="copyText">텍스트 복사</button>
+            <button type="button" data-action="share">링크 복사</button>
+            <button type="button" data-action="saveSvg">SVG</button>
+            <button type="button" data-action="savePng">PNG 저장</button>
+            <button type="button" class="primary" data-action="copyPng">이미지 복사</button>
+          </div>
+        </div>
+        <div class="stage"><div id="preview" class="preview"></div></div>
+        <p class="hint center">폴더를 누르면 접고 펼 수 있어요. 접은 상태 그대로 내보내져요.</p>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
